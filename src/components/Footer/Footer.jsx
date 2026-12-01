@@ -37,8 +37,8 @@ const Footer = () => {
                 <img
                   src="/logo.png"
                   alt="Nexwe Solutions Logo"
-                  width="44"
-                  height="44"
+                  width="46"
+                  height="46"
                   loading="lazy"
                   decoding="async"
                   className="logo-img"

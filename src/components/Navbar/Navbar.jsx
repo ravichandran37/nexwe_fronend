@@ -100,8 +100,8 @@ const Navbar = () => {
             <img
               src="/logo.png"
               alt="Nexwe Solutions Logo"
-              width="36"
-              height="36"
+              width="38"
+              height="38"
               decoding="async"
               fetchPriority="high"
               className="logo-img"

@@ -5,6 +5,9 @@ export const projects = [
     editorialLabel: "01 // RESTAURANT SYSTEM",
     title: "CRAVO KITCHEN & BAR",
     image: "/projects/cravo.jpg",
+    webpImage: "/projects/cravo.webp",
+    width: 960,
+    height: 536,
     liveUrl: "https://cravo-two.vercel.app",
     features: [
       "Online Food Ordering",
@@ -29,6 +32,9 @@ export const projects = [
     editorialLabel: "02 // B2B SUPPLY CHAIN",
     title: "CATCHY EXPORTS",
     image: "/projects/catchyexports.jpg",
+    webpImage: "/projects/catchyexports.webp",
+    width: 960,
+    height: 600,
     liveUrl: "https://catchyexports.vercel.app/",
     features: [
       "B2B Wholesale RFQ Portal",
@@ -53,6 +59,9 @@ export const projects = [
     editorialLabel: "03 // LUXURY COMMERCE",
     title: "AURA // STREET × HERITAGE",
     image: "/projects/aura.jpg",
+    webpImage: "/projects/aura.webp",
+    width: 960,
+    height: 600,
     liveUrl: "https://aura-virid-eta.vercel.app/",
     features: [
       "Interactive Cart & Checkout",
@@ -77,6 +86,9 @@ export const projects = [
     editorialLabel: "04 // LUXURY ARCHITECTURE",
     title: "STUDIO KANSO",
     image: "/projects/studiokanso.jpg",
+    webpImage: "/projects/studiokanso.webp",
+    width: 960,
+    height: 720,
     liveUrl: "https://studio-kanso.vercel.app/",
     features: [
       "Tactile Material Explorer",
@@ -101,6 +113,9 @@ export const projects = [
     editorialLabel: "05 // E-COMMERCE",
     title: "E-COMMERCE PLATFORM",
     image: "/projects/ecommerce.jpg",
+    webpImage: "/projects/ecommerce.webp",
+    width: 960,
+    height: 536,
     liveUrl: "https://cravo-two.vercel.app",
     features: [
       "Dynamic Product Catalog",
@@ -125,6 +140,9 @@ export const projects = [
     editorialLabel: "06 // AI & AUTOMATION",
     title: "AI CUSTOMER SUPPORT CHATBOT",
     image: "/projects/chatbot.jpg",
+    webpImage: "/projects/chatbot.webp",
+    width: 960,
+    height: 536,
     liveUrl: "https://cravo-two.vercel.app",
     features: [
       "Natural Language Processing",

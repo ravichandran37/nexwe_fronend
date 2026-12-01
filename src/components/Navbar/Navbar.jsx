@@ -97,7 +97,15 @@ const Navbar = () => {
         <Link to="/" className="logo" aria-label="Nexwe Solutions Home">
           <picture>
             <source srcSet="/logo.webp" type="image/webp" />
-            <img src="/logo.png" alt="Nexwe Solutions Logo" width="36" height="36" className="logo-img" />
+            <img
+              src="/logo.png"
+              alt="Nexwe Solutions Logo"
+              width="36"
+              height="36"
+              decoding="async"
+              fetchPriority="high"
+              className="logo-img"
+            />
           </picture>
           <span className="logo-text">
             NEXWE<span className="dot"></span>

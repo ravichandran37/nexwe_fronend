@@ -34,7 +34,15 @@ const Footer = () => {
             <Link to="/" className="logo footer-logo" aria-label="Nexwe Solutions Home">
               <picture>
                 <source srcSet="/logo.webp" type="image/webp" />
-                <img src="/logo.png" alt="Nexwe Solutions Logo" width="44" height="44" className="logo-img" />
+                <img
+                  src="/logo.png"
+                  alt="Nexwe Solutions Logo"
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                  decoding="async"
+                  className="logo-img"
+                />
               </picture>
               <span className="logo-text">
                 NEXWE<span className="dot"></span>

@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import ProjectCard from './ProjectCard';
-import CaseStudyModal from './CaseStudyModal';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { projects } from '../../data/projects';
 import './Projects.css';
+
+const CaseStudyModal = lazy(() => import('./CaseStudyModal'));
 
 const Projects = () => {
   const [ref, isRevealed] = useScrollReveal();
@@ -45,10 +46,12 @@ const Projects = () => {
       {/* Case Study Deep-Dive Modal */}
       <AnimatePresence>
         {selectedProject && (
-          <CaseStudyModal 
-            project={selectedProject} 
-            onClose={() => setSelectedProject(null)} 
-          />
+          <Suspense fallback={null}>
+            <CaseStudyModal 
+              project={selectedProject} 
+              onClose={() => setSelectedProject(null)} 
+            />
+          </Suspense>
         )}
       </AnimatePresence>
     </section>

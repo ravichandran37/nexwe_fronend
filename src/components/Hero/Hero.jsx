@@ -19,27 +19,16 @@ const Hero = () => {
       </div>
 
       <div className="hero-container">
-        <motion.div
-          className="hero-content"
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: { staggerChildren: 0.15, delayChildren: 0.2 }
-            }
-          }}
-        >
-          <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="eyebrow">WE ARE</motion.div>
-          <motion.h1 variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="hero-title text-5xl md:text-7xl font-extrabold text-gradient-accent mb-4 tracking-tight">NEXWE SOLUTIONS</motion.h1>
-          <motion.h2 variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="hero-subtitle">SOFTWARE DEVELOPMENT AGENCY</motion.h2>
+        <div className="hero-content">
+          <div className="eyebrow">WE ARE</div>
+          <h1 className="hero-title text-5xl md:text-7xl font-extrabold text-gradient-accent mb-4 tracking-tight">NEXWE SOLUTIONS</h1>
+          <h2 className="hero-subtitle">SOFTWARE DEVELOPMENT AGENCY</h2>
 
-          <motion.p variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="hero-description">
+          <p className="hero-description">
             We build modern, scalable web applications using React, Python, Django, REST APIs and SQL databases.
-          </motion.p>
+          </p>
 
-          <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="hero-actions">
+          <div className="hero-actions">
             <MagneticButton>
               <Link to="/projects" className="btn btn-primary">View Projects</Link>
             </MagneticButton>
@@ -48,20 +37,20 @@ const Hero = () => {
                 Schedule Call
               </button>
             </MagneticButton>
-          </motion.div>
+          </div>
 
-          <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="hero-social">
+          <div className="hero-social">
             <a href="mailto:nexwesolutions@gmail.com" aria-label="Email Me">
               <Mail size={24} />
             </a>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         <motion.div
           className="hero-visual"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.5, ease: 'easeOut' }}
+          initial={{ opacity: 0.9, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
         >
           <Terminal />
         </motion.div>

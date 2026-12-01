@@ -48,12 +48,20 @@ const ProjectCard = ({ project, index, isRevealed, onOpenCaseStudy }) => {
             {project.number || `0${index + 1}`}
           </div>
 
-          <img
-            src={project.image}
-            alt={project.title}
-            className="project-image w-full aspect-[16/10] object-cover object-top block transition-transform duration-500 ease-out group-hover:scale-[1.03] group-hover:-translate-y-1"
-            loading="lazy"
-          />
+          <picture>
+            {project.webpImage && (
+              <source srcSet={project.webpImage} type="image/webp" />
+            )}
+            <img
+              src={project.image}
+              alt={project.title}
+              width={project.width || 960}
+              height={project.height || 600}
+              className="project-image w-full aspect-[16/10] object-cover object-top block transition-transform duration-500 ease-out group-hover:scale-[1.03] group-hover:-translate-y-1"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
 
           {/* Interactive Hover Overlay with "VIEW PROJECT →" */}
           <div className="project-image-overlay absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4 z-10">

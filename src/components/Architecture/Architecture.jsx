@@ -1,19 +1,10 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { ArchitectureLines } from '@/components/ui/icons';
 import './Architecture.css';
 
 const Architecture = () => {
   const [ref, isRevealed] = useScrollReveal();
-
-  const lineVariants = {
-    hidden: { pathLength: 0, opacity: 0 },
-    visible: { 
-      pathLength: 1, 
-      opacity: 0.3,
-      transition: { duration: 1.5, ease: "easeInOut" }
-    }
-  };
 
   return (
     <section className="architecture-section">
@@ -22,43 +13,7 @@ const Architecture = () => {
         <h2 className="section-title text-center mb-5">Full Stack Architecture</h2>
         
         <div className="arch-diagram">
-          {/* SVG for connecting lines */}
-          <svg className="arch-lines" viewBox="0 0 1000 600" preserveAspectRatio="none">
-            {isRevealed && (
-              <>
-                <motion.path 
-                  d="M500,80 L500,150 L200,150 L200,220" 
-                  stroke="var(--primary)" strokeWidth="2" fill="none"
-                  variants={lineVariants} initial="hidden" animate="visible"
-                />
-                <motion.path 
-                  d="M500,80 L500,220" 
-                  stroke="var(--primary)" strokeWidth="2" fill="none"
-                  variants={lineVariants} initial="hidden" animate="visible"
-                />
-                <motion.path 
-                  d="M500,80 L500,150 L800,150 L800,220" 
-                  stroke="var(--primary)" strokeWidth="2" fill="none"
-                  variants={lineVariants} initial="hidden" animate="visible"
-                />
-                <motion.path 
-                  d="M200,320 L200,450 L500,450 L500,480" 
-                  stroke="var(--primary)" strokeWidth="2" fill="none"
-                  variants={lineVariants} initial="hidden" animate="visible"
-                />
-                <motion.path 
-                  d="M500,320 L500,480" 
-                  stroke="var(--primary)" strokeWidth="2" fill="none"
-                  variants={lineVariants} initial="hidden" animate="visible"
-                />
-                <motion.path 
-                  d="M800,320 L800,450 L500,450 L500,480" 
-                  stroke="var(--primary)" strokeWidth="2" fill="none"
-                  variants={lineVariants} initial="hidden" animate="visible"
-                />
-              </>
-            )}
-          </svg>
+          <ArchitectureLines isRevealed={isRevealed} />
 
           <div className="arch-node root-node">
             <div className="glass-card text-center">

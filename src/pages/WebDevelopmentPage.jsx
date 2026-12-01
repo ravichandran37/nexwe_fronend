@@ -21,12 +21,7 @@ const webBreadcrumbSchema = {
   ]
 };
 
-const offeringIcons = [
-  <Globe size={22} className="text-primary" />,
-  <Server size={22} className="text-primary" />,
-  <ShoppingCart size={22} className="text-primary" />,
-  <Layers size={22} className="text-primary" />
-];
+const OFFERING_ICON_COMPONENTS = [Globe, Server, ShoppingCart, Layers];
 
 const WebDevelopmentPage = () => {
   const [ref, isRevealed] = useScrollReveal();
@@ -62,7 +57,9 @@ const WebDevelopmentPage = () => {
         <div className="service-sections-stack" ref={ref}>
           {/* 1. Top Service Cards: 2x2 grid matching Security Services */}
           <div className="service-cards-grid">
-            {webDevData.features.map((offering, idx) => (
+            {webDevData.features.map((offering, idx) => {
+              const IconComponent = OFFERING_ICON_COMPONENTS[idx % OFFERING_ICON_COMPONENTS.length];
+              return (
               <motion.div
                 key={idx}
                 className="service-card glass-card"
@@ -72,7 +69,7 @@ const WebDevelopmentPage = () => {
               >
                 <div className="service-card-header">
                   <div className="service-card-icon-wrap">
-                    {offeringIcons[idx % offeringIcons.length]}
+                    <IconComponent size={22} className="text-primary" />
                   </div>
                   <h3 className="service-card-title">
                     {offering.title}
@@ -88,7 +85,8 @@ const WebDevelopmentPage = () => {
                   <span>PRODUCTION READY</span>
                 </div>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
 
           {/* 2. Large Information Section: Core Technologies & Architecture */}

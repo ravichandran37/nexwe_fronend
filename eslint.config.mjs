@@ -91,6 +91,21 @@ export default [
     },
   },
   {
+    files: ["src/components/ui/**/*.{js,jsx}"],
+    rules: {
+      "react-refresh/only-export-components": [
+        "warn",
+        { allowConstantExport: true, allowExportNames: ["buttonVariants"] },
+      ],
+    },
+  },
+  {
+    files: ["src/context/**/*.{js,jsx}"],
+    rules: {
+      "react-refresh/only-export-components": "off",
+    },
+  },
+  {
     files: ["*.config.{js,mjs}"],
     languageOptions: {
       globals: {

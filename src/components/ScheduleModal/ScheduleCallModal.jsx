@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Calendar, Clock, Video, CheckCircle, Sparkles, Send, Globe, ArrowRight } from 'lucide-react';
+import { X, Calendar, Clock, Video, CheckCircle, Sparkles, Globe, ArrowRight } from 'lucide-react';
 import { useScheduleModal } from '../../context/ScheduleModalContext';
 import { API_BASE_URL } from '../../config/api';
 import './ScheduleCallModal.css';

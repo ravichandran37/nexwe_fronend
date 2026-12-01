@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Home, ArrowLeft, Layers, Mail } from 'lucide-react';
+import { Home, Layers, Mail } from 'lucide-react';
 
 const NotFoundPage = () => {
   useEffect(() => {

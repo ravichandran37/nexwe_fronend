@@ -1,17 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import './Terminal.css';
 
+const COMMANDS = [
+  { cmd: 'whoarewe', output: 'Nexwe Solutions\nSoftware Development Agency' },
+  { cmd: 'stack', output: 'React • TypeScript • Node.js • Python • Django • SQL' },
+  { cmd: 'status', output: 'Accepting new clients and projects' }
+];
+
 const Terminal = () => {
   const [text, setText] = useState('');
   const [step, setStep] = useState(0);
-  const [typing, setTyping] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
-
-  const commands = [
-    { cmd: 'whoarewe', output: 'Nexwe Solutions\nSoftware Development Agency' },
-    { cmd: 'stack', output: 'React • TypeScript • Node.js • Python • Django • SQL' },
-    { cmd: 'status', output: 'Accepting new clients and projects' }
-  ];
 
   useEffect(() => {
     // skip animation if prefers-reduced-motion
@@ -19,17 +18,17 @@ const Terminal = () => {
     setReducedMotion(mediaQuery.matches);
     
     if (mediaQuery.matches) {
-      setStep(commands.length);
+      setStep(COMMANDS.length);
       return;
     }
 
-    if (step >= commands.length) {
-      setTyping(false);
+    if (step >= COMMANDS.length) {
       return;
     }
 
-    const currentCmd = commands[step].cmd;
+    const currentCmd = COMMANDS[step].cmd;
     let charIndex = 0;
+    let timeoutId;
 
     const typeCommand = setInterval(() => {
       setText((prev) => prev + currentCmd.charAt(charIndex));
@@ -37,14 +36,17 @@ const Terminal = () => {
       
       if (charIndex === currentCmd.length) {
         clearInterval(typeCommand);
-        setTimeout(() => {
+        timeoutId = setTimeout(() => {
           setStep((s) => s + 1);
           setText('');
         }, 800); // Wait before outputting and going to next
       }
     }, 100); // Typing speed
 
-    return () => clearInterval(typeCommand);
+    return () => {
+      clearInterval(typeCommand);
+      if (timeoutId) clearTimeout(timeoutId);
+    };
   }, [step]);
 
   return (
@@ -58,7 +60,7 @@ const Terminal = () => {
         <div className="terminal-title">admin@nexwe:~</div>
       </div>
       <div className="terminal-body mono">
-        {commands.map((c, i) => {
+        {COMMANDS.map((c, i) => {
           if (i < step || (reducedMotion && i >= step)) {
             return (
               <div key={i} className="terminal-history">
@@ -71,7 +73,7 @@ const Terminal = () => {
           }
           return null;
         })}
-        {step < commands.length && !reducedMotion && (
+        {step < COMMANDS.length && !reducedMotion && (
           <div className="command-line active">
             <span className="prompt">$</span> {text}<span className="cursor"></span>
           </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, Github, Linkedin, ArrowRight, Calendar } from 'lucide-react';
+import { Mail, Phone, Github, Linkedin, Calendar } from 'lucide-react';
 import { socialLinks } from '../../data/social';
 import { useScheduleModal } from '../../context/ScheduleModalContext';
 import './Footer.css';

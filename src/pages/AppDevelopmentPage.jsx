@@ -21,12 +21,7 @@ const appBreadcrumbSchema = {
   ]
 };
 
-const appIcons = [
-  <Smartphone size={22} className="text-primary" />,
-  <Apple size={22} className="text-primary" />,
-  <Cpu size={22} className="text-primary" />,
-  <Layers size={22} className="text-primary" />
-];
+const APP_ICON_COMPONENTS = [Smartphone, Apple, Cpu, Layers];
 
 const AppDevelopmentPage = () => {
   const [ref, isRevealed] = useScrollReveal();
@@ -62,7 +57,9 @@ const AppDevelopmentPage = () => {
         <div className="service-sections-stack" ref={ref}>
           {/* 1. Top Service Cards: 2x2 grid matching Security Services */}
           <div className="service-cards-grid">
-            {appDevData.features.map((offering, idx) => (
+            {appDevData.features.map((offering, idx) => {
+              const IconComponent = APP_ICON_COMPONENTS[idx % APP_ICON_COMPONENTS.length];
+              return (
               <motion.div
                 key={idx}
                 className="service-card glass-card"
@@ -72,7 +69,7 @@ const AppDevelopmentPage = () => {
               >
                 <div className="service-card-header">
                   <div className="service-card-icon-wrap">
-                    {appIcons[idx % appIcons.length]}
+                    <IconComponent size={22} className="text-primary" />
                   </div>
                   <h3 className="service-card-title">
                     {offering.title}
@@ -88,7 +85,8 @@ const AppDevelopmentPage = () => {
                   <span>NATIVE PERFORMANCE</span>
                 </div>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
 
           {/* 2. Large Information Section: Mobile Architecture & Toolchains */}
